@@ -175,6 +175,13 @@ class TwoFactorAuthenticationForm extends Component
      */
     public function render()
     {
+        if (Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword') &&
+            ! $this->passwordIsConfirmed()) {
+            $this->showingQrCode = false;
+            $this->showingConfirmation = false;
+            $this->showingRecoveryCodes = false;
+        }
+
         return view('profile.two-factor-authentication-form');
     }
 }
