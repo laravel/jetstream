@@ -127,6 +127,8 @@ class TeamMemberManager extends Component
      */
     public function cancelTeamInvitation($invitationId)
     {
+        $this->authorize('removeTeamMember', $this->team);
+
         if (! empty($invitationId)) {
             $model = Jetstream::teamInvitationModel();
 
